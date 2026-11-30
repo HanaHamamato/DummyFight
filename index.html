@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#58b0ec">
+<title>Dummy Fight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="menu" class="screen">
+  <div class="coins"><i></i><span id="coinsMenu">0</span></div>
+  <div class="intro">
+    <h1><span>Dummy</span><span>Fight</span></h1>
+    <div class="chip"><span id="stageNum"></span><i><u id="stageFill"></u></i></div>
+    <div class="actions">
+      <button id="play" class="big"><svg class="ic fill" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Play</button>
+      <button id="openShop" class="blue"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>Shop</button>
+    </div>
+  </div>
+</div>
+
+<div id="hud" class="screen" hidden>
+  <div class="side"><span class="tag">You</span><div class="bar"><b id="barYou"></b></div></div>
+  <div class="mid">
+    <span id="stageName"></span>
+    <button id="quit" class="round" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
+  </div>
+  <div class="side right"><span class="tag">Bot</span><div class="bar bot"><b id="barBot"></b></div></div>
+  <div id="pad"><div id="knob"></div></div>
+</div>
+
+<div id="end" class="screen" hidden>
+  <div class="panel" id="endPanel">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <div class="actions">
+      <button id="next" class="big">Next stage<svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="retry"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>Retry</button>
+      <button id="toMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="shop" class="screen" hidden>
+  <div class="panel wide">
+    <div class="top">
+      <h2>Shop</h2>
+      <div class="coins"><i></i><span id="coinsShop">0</span></div>
+      <button id="closeShop"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    </div>
+    <div id="weapons" class="grid"></div>
+    <h3>Body color</h3>
+    <div id="colors" class="swatches"></div>
+  </div>
+</div>
+
+<div id="turn"><p>Turn your phone sideways</p></div>
+
+<script src="js/physics.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/dummy.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
