@@ -104,14 +104,12 @@ function updateDummy(d, foe, input, live) {
   if (!parts.legA.gone) feet.push(P.footA);
   if (!parts.legB.gone) feet.push(P.footB);
   d.grounded = feet.some(p => p.y >= GROUND - 10);
-  // only the body counts, a sword or hand scraping the ground does not
   const low = [P.hip, P.neck];
   if (!parts.head.gone) low.push(P.head);
   if (!parts.legA.gone) low.push(P.kneeA, P.footA);
   if (!parts.legB.gone) low.push(P.kneeB, P.footB);
   const touching = low.some(p => p.y >= GROUND - 8);
 
-  // loose in the air, firm again a moment after landing
   if (d.down) d.stiff = 0;
   else if (touching) d.stiff = Math.min(1, d.stiff + (d.grounded ? 0.12 : 0.05));
   else d.stiff = Math.max(0, d.stiff - 0.25);
@@ -142,7 +140,6 @@ function updateDummy(d, foe, input, live) {
     P.head.y += (P.hip.y - 83 * s - P.head.y) * up;
 
     if (d.grounded) {
-      // speed eases toward what you ask for, backing up is slower
       const want = input.x * d.speed * WALK * (input.x * f < 0 ? 0.85 : 1);
       d.vel += (want - d.vel) * 0.2;
       P.hip.px = P.hip.x - (d.vel + d.push);
@@ -171,7 +168,6 @@ function updateDummy(d, foe, input, live) {
   const still = d.grounded && ctl > 0 && Math.abs(d.vel) < 0.15 && Math.abs(input.x) < 0.05 && Math.abs(d.push) < 0.3;
   d.stay = still ? (d.stay === null ? P.hip.x : d.stay) : null;
 
-  // a full circle on the stick (or W, D, S, A in a row) in the air does one flip
   if (!touching && !d.down) {
     if (!d.flipping) {
       if (Math.hypot(input.x, input.y) > 0.5) {
@@ -251,7 +247,6 @@ function updateDummy(d, foe, input, live) {
 }
 
 function stayPut(d) {
-  // after the physics step, put the hip exactly where it should be
   let goal = null;
   if (d.stay !== null) goal = d.stay;
   else if (d.move !== null) goal = d.from + d.move;

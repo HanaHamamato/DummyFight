@@ -1,13 +1,25 @@
 const $ = id => document.getElementById(id);
 const SAVE_KEY = "dummy-fight";
 
+const retired = { spear: 420, axe: 600, hammer: 850 };
+
 function loadSave() {
   const base = { coins: 0, stage: 1, weapon: "wood", color: COLORS[0].hex, owned: ["wood", COLORS[0].hex] };
+  let s = base;
   try {
-    return Object.assign(base, JSON.parse(localStorage.getItem(SAVE_KEY)) || {});
-  } catch (e) {
-    return base;
+    s = Object.assign(base, JSON.parse(localStorage.getItem(SAVE_KEY)) || {});
+  } catch (e) {}
+  if (!Array.isArray(s.owned)) s.owned = base.owned;
+  for (const id of s.owned.slice()) {
+    if (retired[id]) {
+      s.coins += retired[id];
+      s.owned.splice(s.owned.indexOf(id), 1);
+    }
   }
+  s.owned = s.owned.filter(id => WEAPONS[id] || COLORS.some(c => c.hex === id));
+  if (!WEAPONS[s.weapon]) s.weapon = "wood";
+  if (!COLORS.some(c => c.hex === s.color)) s.color = COLORS[0].hex;
+  return s;
 }
 
 const save = loadSave();
@@ -23,7 +35,7 @@ function weaponPic(w) {
     const stroke = line === true ? "#2b2f36" : line;
     return `<path d="${path}" fill="${fill || "none"}"${line ? ` stroke="${stroke}" stroke-width="2.4"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
   });
-  return `<svg viewBox="-18 -30 ${w.len + 40} 60"><g transform="rotate(-14 ${w.len / 2} 0)">${layers.join("")}</g></svg>`;
+  return `<svg viewBox="-26 ${-w.tall} ${w.len + 44} ${w.tall * 2}">${layers.join("")}</svg>`;
 }
 
 function renderShop() {

@@ -2,65 +2,88 @@ const dot = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 
 
 const WEAPONS = {
   wood: {
-    name: "Wooden sword", len: 66, power: 1, heft: 1, price: 0,
+    name: "Wooden sword", len: 66, tall: 11, power: 1, heft: 1, price: 0,
     art: [
       ["M-11 -3.5H12V3.5H-11Z", "#7a4a28", true],
       ["M-4 -3.5V3.5M2 -3.5V3.5M8 -3.5V3.5", null, "#4f2f18"],
       ["M10 -9H16V9H10Z", "#5b3a1e", true],
       ["M16 -5.5H56Q68 0 56 5.5H16Z", "#d9b27a", true],
-      ["M22 0H54", null, "#a77b48"],
+      ["M18 -4H54Q59 -2 60 0H18Z", "#ecd0a0"],
+      ["M22 2H54", null, "#a77b48"],
     ],
   },
   iron: {
-    name: "Iron sword", len: 76, power: 1.25, heft: 1.1, price: 120,
+    name: "Iron sword", len: 76, tall: 15, power: 1.25, heft: 1.1, price: 120,
     art: [
       ["M-9 -3.5H12V3.5H-9Z", "#3d4a5c", true],
       ["M-3 -3.5V3.5M3 -3.5V3.5", null, "#232b3a"],
       [dot(-11, 0, 4.5), "#d5a93b", true],
       ["M10 -12Q14 -14 18 -12V12Q14 14 10 12Z", "#d5a93b", true],
       ["M18 -6H66L77 0L66 6H18Z", "#d4dae1", true],
-      ["M22 0H68", null, "#98a3af"],
+      ["M19 0H71L65.5 4.7H19Z", "#b6bfca"],
       ["M22 -3H62", null, "rgba(255,255,255,0.85)"],
     ],
   },
+  rapier: {
+    name: "Rapier", len: 92, tall: 17, power: 1.1, heft: 0.7, price: 220,
+    art: [
+      ["M-13 -2.6H9V2.6H-13Z", "#6b2f2f", true],
+      ["M-8 -2.6V2.6M-3 -2.6V2.6M2 -2.6V2.6", null, "#3f1b1b"],
+      [dot(-15, 0, 4), "#d5a93b", true],
+      ["M9 -13Q24 -15 24 0Q24 15 9 13Q16 0 9 -13Z", "#d5a93b", true],
+      ["M24 -2.4H88L93 0L88 2.4H24Z", "#dfe5ec", true],
+      ["M26 -0.9H86", null, "rgba(255,255,255,0.95)"],
+    ],
+  },
   katana: {
-    name: "Katana", len: 88, power: 1.4, heft: 0.9, price: 260,
+    name: "Katana", len: 88, tall: 12, power: 1.4, heft: 0.9, price: 320,
     art: [
       ["M-13 -3.5H14V3.5H-13Z", "#2d3748", true],
       ["M-8 -3.5L-4 0L-8 3.5M-1 -3.5L3 0L-1 3.5M6 -3.5L10 0L6 3.5", null, "#8fa0b8"],
       ["M14 -9Q18 -11 18 0Q18 11 14 9Z", "#c99a2e", true],
       ["M18 -4Q52 -10 83 -4L89 0Q54 5 18 4Z", "#eef2f7", true],
-      ["M22 1.5Q52 -1 82 -0.5", null, "#a9b4c2"],
+      ["M20 0.8Q52 -1.2 85 -0.6Q54 3 20 2.8Z", "#c9d3df"],
+      ["M22 -3Q50 -7.5 80 -3.5", null, "rgba(255,255,255,0.9)"],
     ],
   },
-  spear: {
-    name: "Spear", len: 118, power: 1.3, heft: 1.2, price: 420,
+  trident: {
+    name: "Trident", len: 112, tall: 27, power: 1.5, heft: 1.2, price: 480,
     art: [
-      ["M-14 -3H100V3H-14Z", "#8b5a2b", true],
-      ["M8 -3V3M14 -3V3M60 -3V3M66 -3V3", null, "#4f2f18"],
-      ["M92 -3Q86 -12 80 -6Q85 -1 90 3Z", "#e5534b", true],
-      ["M96 0L106 -9L119 0L106 9Z", "#dfe6ee", true],
-      ["M99 0H117", null, "#98a3af"],
+      ["M-14 -2.8H92V2.8H-14Z", "#6b4a2e", true],
+      ["M8 -2.8V2.8M14 -2.8V2.8M60 -2.8V2.8M66 -2.8V2.8", null, "#3f2a17"],
+      ["M88 -6H97V6H88Z", "#d5a93b", true],
+      ["M97 -3H110L115 0L110 3H97Z", "#dfe5ec", true],
+      ["M92 -6Q90 -22 101 -25Q109 -25 112 -20Q103 -19 100 -6Z", "#dfe5ec", true],
+      ["M92 6Q90 22 101 25Q109 25 112 20Q103 19 100 6Z", "#dfe5ec", true],
+      ["M99 0H111", null, "rgba(255,255,255,0.9)"],
     ],
   },
-  axe: {
-    name: "Axe", len: 70, power: 1.9, heft: 1.7, price: 600,
+  greatsword: {
+    name: "Greatsword", len: 98, tall: 22, power: 2, heft: 1.7, price: 720,
     art: [
-      ["M-12 -3H60V3H-12Z", "#7a4a28", true],
-      ["M-2 -3V3M4 -3V3", null, "#4f2f18"],
-      ["M40 -4Q46 -28 68 -23Q76 -6 70 11Q48 15 40 4Z", "#c3cad3", true],
-      ["M68 -23Q76 -6 70 11", null, "rgba(255,255,255,0.9)"],
-      [dot(47, 0, 2), "#59616d", true],
+      ["M-17 -3.5H12V3.5H-17Z", "#2f3e57", true],
+      ["M-12 -3.5V3.5M-6 -3.5V3.5M0 -3.5V3.5M6 -3.5V3.5", null, "#17202f"],
+      [dot(-19, 0, 5.5), "#d5a93b", true],
+      ["M10 -17Q17 -20 23 -17L23 17Q17 20 10 17Z", "#d5a93b", true],
+      [dot(16.5, 0, 3.2), "#e5534b", true],
+      ["M23 -9.5H86L99 0L86 9.5H23Z", "#cfd6de", true],
+      ["M24 0H95L85 8.2H24Z", "#b0bac5"],
+      ["M28 -5.5H84", null, "rgba(255,255,255,0.9)"],
+      ["M28 0H88", null, "#8f9aa6"],
     ],
   },
-  hammer: {
-    name: "Hammer", len: 64, power: 2.3, heft: 2, price: 850,
+  crystal: {
+    name: "Crystal blade", len: 106, tall: 21, power: 2.4, heft: 1.1, price: 950,
     art: [
-      ["M-12 -3.5H48V3.5H-12Z", "#7a4a28", true],
-      ["M-2 -3.5V3.5M4 -3.5V3.5", null, "#4f2f18"],
-      ["M40 -15H66Q69 -15 69 -12V12Q69 15 66 15H40Z", "#8e98a5", true],
-      ["M46 -15V15M62 -15V15", null, "#5d6773"],
-      ["M50 -15L55 -27L60 -15Z", "#b4bdc8", true],
+      ["M-12 -3H10V3H-12Z", "#3a2f6b", true],
+      ["M-6 -3V3M0 -3V3M6 -3V3", null, "#241c47"],
+      ["M-14 0L-19 -6L-24 0L-19 6Z", "#7ee8ff", true],
+      ["M8 -4L14 -19L21 -5V5L14 19L8 4Z", "#6c4fe0", true],
+      [dot(14.5, 0, 3), "#c3f6ff", true],
+      ["M21 -8.5L52 -10L100 -3.5L107 0L100 3.5L52 10L21 8.5Z", "#6fe3f5", true],
+      ["M22 0H105L99 2.4L52 8.7L22 7.2Z", "#4cc4dc"],
+      ["M52 -10L59 0L52 10", null, "#2f9fb8"],
+      ["M30 -5L84 -2.2", null, "rgba(255,255,255,0.95)"],
     ],
   },
 };
@@ -76,7 +99,7 @@ const COLORS = [
   { name: "Black",  hex: "#4a4e55", price: 150 },
 ];
 
-const BOT_WEAPONS = ["wood", "iron", "katana", "spear", "axe", "hammer"];
+const BOT_WEAPONS = ["wood", "iron", "rapier", "katana", "trident", "greatsword"];
 
 function stageInfo(n) {
   const boss = n % 10 === 0;
